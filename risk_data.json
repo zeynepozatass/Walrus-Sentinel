@@ -1,0 +1,20 @@
+[
+    {
+        "url": "google.com", 
+        "risk_level": "HIGH",
+        "type": "XSS Vulnerability (Walrus Test)",
+        "warning": "Bu veri DOĞRUDAN Walrus Testnet ağından çekilmiştir! Sistem çalışıyor."
+    },
+    {
+        "url": "facebook.com",
+        "risk_level": "CRITICAL",
+        "type": "Data Leakage",
+        "warning": "Kişisel veri sızıntısı riski."
+    },
+    {
+        "url": "x.com",
+        "risk_level": "MEDIUM",
+        "type": "Phishing Risk",
+        "warning": "Şüpheli bağlantı yapısı tespit edildi."
+    }
+]
