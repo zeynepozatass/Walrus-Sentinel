@@ -1,4 +1,4 @@
-// Walrus Sentinel - Background Service
+
 const WALRUS_AGGREGATOR = "https://aggregator.walrus-testnet.walrus.space/v1/blobs/";
 
 const CONFIG = {
@@ -12,19 +12,19 @@ const FALLBACK_RISK_DB = [
         "url": "google.com", 
         "risk_level": "HIGH",
         "type": "XSS Vulnerability",
-        "warning": "Bu site Walrus Sentinel tarafından XSS riski taşıyor olarak işaretlendi."
+        "warning": "This site has been flagged by Walrus Sentinel as carrying a high XSS risk."
     },
     {
         "url": "example.com",
         "risk_level": "CRITICAL",
         "type": "Wallet Drainer",
-        "warning": "Cüzdan boşaltıcı tespit edildi. Uzak durun!"
+        "warning": "Malicious script detected! Do not connect your wallet."
     },
     {
         "url": "test-hack.com",
         "risk_level": "MEDIUM",
-        "type": "SQL Injection",
-        "warning": "Veri güvenliği riski mevcut."
+        "type": "Phishing Risk",
+        "warning": "Suspicious URL pattern detected."
     }
 ];
 
@@ -59,7 +59,7 @@ async function checkUrlRisk(currentUrl) {
         } else {
             return {
                 isRisky: false,
-                message: "Site Temiz"
+                message: "Site Safe"
             };
         }
     } catch (e) {

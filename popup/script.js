@@ -8,7 +8,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
     
     if (tab && tab.url) {
-        
         const urlObj = new URL(tab.url);
         urlText.textContent = urlObj.hostname;
 
@@ -16,30 +15,29 @@ document.addEventListener('DOMContentLoaded', async () => {
         chrome.runtime.sendMessage({ action: "scan_url", url: tab.url }, (response) => {
             if (response && response.isRisky) {
                 
-                statusCard.style.borderColor = "#f87171"; 
-                statusText.textContent = "RİSKLİ SİTE!";
+                statusCard.style.borderColor = "#f87171";
+                statusText.textContent = "RISK DETECTED!";
                 statusText.className = "status-text risk";
                 icon.textContent = "⚠️";
                 icon.style.color = "#f87171";
             } else {
                 
-                statusCard.style.borderColor = "#4ade80"; 
-                statusText.textContent = "GÜVENLİ (WALRUS)";
+                statusCard.style.borderColor = "#4ade80";
+                statusText.textContent = "SAFE (WALRUS)";
                 statusText.className = "status-text safe";
                 icon.textContent = "🛡️";
                 icon.style.color = "#4ade80";
             }
         });
     } else {
-        urlText.textContent = "URL Alınamadı";
+        urlText.textContent = "No URL Found";
+    }
+
+    
+    const expertBtn = document.getElementById('expert-btn');
+    if (expertBtn) {
+        expertBtn.addEventListener('click', () => {
+            alert("🚀 Walrus Sentinel - Expert Gateway\n\nThis module is currently in 'UI Prototype' mode.\n\nSmart Contract integration and SUI rewards will be activated in Phase 2.\n\nThanks for sharing our vision!");
+        });
     }
 });
-
-
-const expertBtn = document.getElementById('expert-btn');
-if (expertBtn) {
-    expertBtn.addEventListener('click', () => {
-        
-        alert("🚀 Walrus Sentinel - Expert Gateway\n\nBu modül şu anda 'Arayüz Prototip' (UI Prototype) modundadır.\n\nAkıllı Sözleşme (Smart Contract) entegrasyonu ve SUI ödül mekanizması, güvenlik denetimleri tamamlandıktan sonra V2 sürümünde (Phase 2) aktif edilecektir.\n\nVizyonumuza ortak olduğunuz için teşekkürler!");
-    });
-}
